@@ -13,20 +13,19 @@ nav_order: 4
 
 ### Program Committee
 
-- **[MLSys 2027](https://mlsys.org/)** — External Review Committee
-- **SC 2026** — Workshop Committee Member, [4th TPC Workshop @ SC'26: Building Open AI Infrastructure, Models, and Agentic Systems for Science](https://tpc.dev/tpc-workshop-at-sc26/)
-- **eScience 2026** — Workshop Committee Member, [AGENT4SC: 1st Workshop on Agentic AI for Large-scale Science](https://agent4sc.github.io/)
-- **ICPP 2026** — [The 55th International Conference on Parallel Processing](https://icpp2026.github.io/)
-- **ATPESC 2026** — [Argonne Training Program on Extreme-Scale Computing](https://extremecomputingtraining.anl.gov/)
-- **ATPESC 2025** — [Argonne Training Program on Extreme-Scale Computing](https://extremecomputingtraining.anl.gov/)
-- **DSN 2025** — [The 55th Annual IEEE/IFIP International Conference on Dependable Systems and Networks](https://dsn2025.github.io/)
-- **TrueFact 2020** — [Second International TrueFact Workshop: Making a Credible Web for Tomorrow](https://truthdiscoverykdd2020.github.io/)
+- **[ICS](https://www.ics-conference.org/)** — 2026, 2027
+- **[ICPP](https://icpp2026.github.io/)** — 2026
+- **[ATPESC](https://extremecomputingtraining.anl.gov/)** — 2025, 2026
+- **[DSN](https://dsn2025.github.io/)** — 2025
+- **[MLSys](https://mlsys.org/)** — 2027 (External Review Committee)
+- **[TPC Workshop @ SC](https://tpc.dev/tpc-workshop-at-sc26/)** — 2026
+- **[AGENT4SC @ eScience](https://agent4sc.github.io/)** — 2026
+- **[TrueFact](https://truthdiscoverykdd2020.github.io/)** — 2020
 
 ### Conference Reviewer
 
-- **[ICLR](https://iclr.cc/)** — 2025–present
-- **[NeurIPS](https://neurips.cc/)** — 2024–present
-- **[ICS](https://ics2026.github.io/)** — 2026
+- **[ICLR](https://iclr.cc/)** — 2025, 2026, 2027
+- **[NeurIPS](https://neurips.cc/)** — 2024, 2025, 2026
 
 ### Journal Reviewer
 
