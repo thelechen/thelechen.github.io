@@ -56,6 +56,9 @@
               {% endif %}
             </th>
             <td>
+              {% if item.badge and item.badge != '' %}
+                <span class="news-badge">【{{ item.badge }}】</span>
+              {% endif %}
               {% if item.inline %}
                 {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
               {% else %}

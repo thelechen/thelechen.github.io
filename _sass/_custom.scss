@@ -95,8 +95,20 @@
 }
 
 .news-tag.media {
-  background-color: #00c853;
+  background-color: #00796b;
   color: #fff;
+}
+
+/* 正文前的低调内联徽标，例如 【Media Coverage】 */
+.news-badge {
+  display: inline;
+  margin-right: 0.3em;
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--global-theme-color);
+  opacity: 0.85;
+  white-space: nowrap;
 }
 
 /* hover 小亮一点 */
@@ -185,6 +197,11 @@
   background-color: #c2185b;
   color: #fff;
   border-color: #c2185b;
+}
+.news-filter-btn[data-filter="media"] {
+  background-color: #00796b;
+  color: #fff;
+  border-color: #00796b;
 }
 
 /* Hover 效果稍微亮一点 */
