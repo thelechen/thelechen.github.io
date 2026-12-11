@@ -1,3 +1,5 @@
+@use "sass:color";
+
 /* ============================
    Custom styles for news tags
    ============================ */
@@ -48,55 +50,58 @@
   border-radius: 6px;
 }
 
-/* 分类配色 */
-.news-tag.activity {
-  background-color: #43a047;
-  color: #fff;
-}
+/* 分类配色：单一事实来源，标签药丸与筛选按钮共用 */
+$news-categories: (
+  "activity": (
+    #2e7d32,
+    #fff,
+  ),
+  "publication": (
+    #7e57c2,
+    #fff,
+  ),
+  "grant": (
+    #e9c46a,
+    #000,
+  ),
+  "project": (
+    #2196f3,
+    #fff,
+  ),
+  "service": (
+    #e53935,
+    #fff,
+  ),
+  "presentation": (
+    #fb8c00,
+    #fff,
+  ),
+  "dataset": (
+    #8d6e63,
+    #fff,
+  ),
+  "software": (
+    #424242,
+    #fff,
+  ),
+  "award": (
+    #ad2856,
+    #fff,
+  ),
+  "media": (
+    #00796b,
+    #fff,
+  ),
+);
 
-.news-tag.publication {
-  background-color: #7e57c2;
-  color: #fff;
-}
+@each $name, $pair in $news-categories {
+  $bg: nth($pair, 1);
+  $fg: nth($pair, 2);
 
-.news-tag.grant {
-  background-color: #fdd835;
-  color: #000;
-}
-
-.news-tag.project {
-  background-color: #2196f3;
-  color: #fff;
-}
-
-.news-tag.service {
-  background-color: #e53935;
-  color: #fff;
-}
-
-.news-tag.presentation {
-  background-color: #fb8c00;
-  color: #fff;
-}
-
-.news-tag.dataset {
-  background-color: #8d6e63;
-  color: #fff;
-}
-
-.news-tag.software {
-  background-color: #424242;
-  color: #fff;
-}
-
-.news-tag.award {
-  background-color: #c2185b;
-  color: #fff;
-}
-
-.news-tag.media {
-  background-color: #00796b;
-  color: #fff;
+  .news-tag.#{$name} {
+    background-color: $bg;
+    color: $fg;
+  }
 }
 
 /* 正文前的低调内联徽标，例如 【Media Coverage】 */
@@ -131,93 +136,81 @@
   margin-bottom: 0.75rem;
 }
 
+/* 筛选按钮：未选中=浅底+彩色文字（outline），选中=实心 */
 .news-filter-btn {
   display: inline-block;
   padding: 4px 10px;
   margin: 0 4px 4px 0;
   border-radius: 999px;
-  border: 1px solid #ccc;
-  background: #f7f7f7;
+  border: 1px solid transparent;
   font-size: 0.8rem;
+  font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
-.news-filter-btn:hover {
-  background: #e0e0e0;
+.news-filter-btn:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
 }
 
-.news-filter-btn.active {
-  background: #424242;
-  color: #fff;
-  border-color: #424242;
-}
-
-/* 让筛选按钮用和 tag 一样的颜色 */
-.news-filter-btn[data-filter="publication"] {
-  background-color: #7e57c2;
-  color: #fff;
-  border-color: #7e57c2;
-}
-.news-filter-btn[data-filter="activity"] {
-  background-color: #43a047;
-  color: #fff;
-  border-color: #43a047;
-}
-.news-filter-btn[data-filter="grant"] {
-  background-color: #fdd835;
-  color: #000;
-  border-color: #fdd835;
-}
-.news-filter-btn[data-filter="project"] {
-  background-color: #2196f3;
-  color: #fff;
-  border-color: #2196f3;
-}
-.news-filter-btn[data-filter="service"] {
-  background-color: #e53935;
-  color: #fff;
-  border-color: #e53935;
-}
-.news-filter-btn[data-filter="presentation"] {
-  background-color: #fb8c00;
-  color: #fff;
-  border-color: #fb8c00;
-}
-.news-filter-btn[data-filter="dataset"] {
-  background-color: #8d6e63;
-  color: #fff;
-  border-color: #8d6e63;
-}
-.news-filter-btn[data-filter="software"] {
-  background-color: #424242;
-  color: #fff;
-  border-color: #424242;
-}
-.news-filter-btn[data-filter="award"] {
-  background-color: #c2185b;
-  color: #fff;
-  border-color: #c2185b;
-}
-.news-filter-btn[data-filter="media"] {
-  background-color: #00796b;
-  color: #fff;
-  border-color: #00796b;
-}
-
-/* Hover 效果稍微亮一点 */
-.news-filter-btn:hover {
-  filter: brightness(1.15);
-}
-
-/* Active（当前选择）加个阴影边框提升视觉 */
-.news-filter-btn.active {
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15) inset;
-}
-
+/* 中性态（All，以及无分类色时的兜底） */
 .news-filter-btn[data-filter="all"] {
-  background-color: #e0e0e0;
-  color: #000;
-  border-color: #ccc;
+  background-color: transparent;
+  color: var(--global-text-color);
+  border-color: var(--global-divider-color);
+}
+
+.news-filter-btn[data-filter="all"]:hover {
+  background-color: var(--global-divider-color);
+}
+
+.news-filter-btn[data-filter="all"].active {
+  background-color: var(--global-text-color);
+  color: var(--global-bg-color);
+  border-color: var(--global-text-color);
+}
+
+@each $name, $pair in $news-categories {
+  $bg: nth($pair, 1);
+  $fg: nth($pair, 2);
+
+  .news-filter-btn[data-filter="#{$name}"] {
+    background-color: rgba($bg, 0.12);
+    color: color.mix($bg, #000, 55%);
+    border-color: rgba($bg, 0.35);
+
+    &:hover {
+      background-color: rgba($bg, 0.22);
+      border-color: rgba($bg, 0.55);
+    }
+
+    &.active {
+      background-color: $bg;
+      color: $fg;
+      border-color: $bg;
+    }
+  }
+
+  html[data-theme="dark"] .news-filter-btn[data-filter="#{$name}"] {
+    background-color: rgba($bg, 0.2);
+    color: color.mix($bg, #fff, 55%);
+    border-color: rgba($bg, 0.45);
+
+    &:hover {
+      background-color: rgba($bg, 0.3);
+      border-color: rgba($bg, 0.65);
+    }
+
+    &.active {
+      background-color: $bg;
+      color: $fg;
+      border-color: $bg;
+    }
+  }
 }
 
 /* ============================
